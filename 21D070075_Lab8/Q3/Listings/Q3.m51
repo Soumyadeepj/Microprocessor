@@ -1,0 +1,372 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    03/14/2023  15:57:06  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\Q3.obj TO .\Objects\Q3 PRINT (.\Listings\Q3.m51) RAMSIZE (2
+>> 56)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\Q3.obj (Q3)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CSTOPTR)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?SIDIV)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  .\Objects\Q3 (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     001BH     UNIT         _DATA_GROUP_
+            IDATA   0023H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     00C9H     UNIT         ?PR?_TOSTRING?Q3
+            CODE    08C9H     00C6H     UNIT         ?C?LIB_CODE
+            CODE    098FH     00A8H     UNIT         ?PR?MAIN?Q3
+            CODE    0A37H     0082H     UNIT         ?PR?_DISPLAY?Q3
+            CODE    0AB9H     0037H     UNIT         ?PR?LCD_INIT?Q3
+            CODE    0AF0H     002BH     UNIT         ?PR?_LCD_WRITE_STRING?Q3
+            CODE    0B1BH     0029H     UNIT         ?PR?_MSDELAY?Q3
+            CODE    0B44H     0018H     UNIT         ?CO?Q3
+            CODE    0B5CH     0012H     UNIT         ?PR?_LCD_CMD?Q3
+            CODE    0B6EH     0012H     UNIT         ?PR?_LCD_WRITE_CHAR?Q3
+            CODE    0B80H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\Q3 (?C_STARTUP)
+
+
+SEGMENT                            DATA_GROUP 
+  +--> CALLED SEGMENT            START    LENGTH
+------------------------------------------------
+?C_C51STARTUP                    -----    -----
+  +--> ?PR?MAIN?Q3
+
+?PR?MAIN?Q3                      0008H    000EH
+  +--> ?PR?LCD_INIT?Q3
+  +--> ?PR?_MSDELAY?Q3
+  +--> ?CO?Q3
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  03/14/2023  15:57:06  PAGE 2
+
+
+  +--> ?PR?_LCD_WRITE_STRING?Q3
+  +--> ?PR?_TOSTRING?Q3
+  +--> ?PR?_DISPLAY?Q3
+
+?PR?LCD_INIT?Q3                  -----    -----
+  +--> ?PR?_LCD_CMD?Q3
+  +--> ?PR?_MSDELAY?Q3
+
+?PR?_LCD_CMD?Q3                  -----    -----
+  +--> ?PR?_MSDELAY?Q3
+
+?PR?_LCD_WRITE_STRING?Q3         0020H    0003H
+  +--> ?CO?Q3
+  +--> ?PR?_LCD_WRITE_CHAR?Q3
+
+?PR?_LCD_WRITE_CHAR?Q3           -----    -----
+  +--> ?PR?_MSDELAY?Q3
+
+?PR?_TOSTRING?Q3                 0016H    000BH
+
+?PR?_DISPLAY?Q3                  0016H    000AH
+  +--> ?PR?_MSDELAY?Q3
+  +--> ?CO?Q3
+  +--> ?PR?_LCD_WRITE_STRING?Q3
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\Q3 (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0B80H         SEGMENT       ?C_C51STARTUP
+  I:0023H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:0B83H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0B80H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  03/14/2023  15:57:06  PAGE 3
+
+
+  C:0000H         LINE#         126
+  C:0B80H         LINE#         133
+  C:0B82H         LINE#         134
+  C:0B83H         LINE#         135
+  C:0B84H         LINE#         136
+  C:0B86H         LINE#         185
+  C:0B89H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        Q3
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:082FH         PUBLIC        _tostring
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00C0H         PUBLIC        P4
+  D:00A8H         PUBLIC        IEN0
+  B:0080H.2       PUBLIC        EN
+  D:00B8H         PUBLIC        IPL0
+  D:00D8H         PUBLIC        CCON
+  B:0080H.0       PUBLIC        RS
+  C:098FH         PUBLIC        main
+  B:0080H.1       PUBLIC        RW
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  C:0AF6H         PUBLIC        _lcd_write_string
+  C:0B6EH         PUBLIC        _lcd_write_char
+  C:0B5CH         PUBLIC        _lcd_cmd
+  C:0AB9H         PUBLIC        lcd_init
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  B:0088H.4       PUBLIC        TR0
+  D:00F8H         PUBLIC        UEPINT
+  D:00C8H         PUBLIC        T2CON
+  B:0090H.0       PUBLIC        sw
+  C:0B24H         PUBLIC        _msdelay
+  C:0A52H         PUBLIC        _display
+  -------         PROC          LCD_INIT
+  C:0AB9H         LINE#         25
+  C:0AB9H         LINE#         26
+  C:0AB9H         LINE#         27
+  C:0ABCH         LINE#         28
+  C:0ABEH         LINE#         29
+  C:0AC0H         LINE#         30
+  C:0AC2H         LINE#         32
+  C:0AC8H         LINE#         33
+  C:0ACBH         LINE#         34
+  C:0AD2H         LINE#         35
+  C:0AD5H         LINE#         36
+  C:0ADCH         LINE#         37
+  C:0ADFH         LINE#         38
+  C:0AE6H         LINE#         39
+  C:0AE9H         LINE#         40
+  -------         ENDPROC       LCD_INIT
+  C:0B20H         SYMBOL        L?0047
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  03/14/2023  15:57:06  PAGE 4
+
+
+  -------         PROC          L?0046
+  -------         ENDPROC       L?0046
+  C:0B20H         SYMBOL        L?0047
+  -------         PROC          _MSDELAY
+  D:0006H         SYMBOL        time
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+  C:0B24H         LINE#         47
+  C:0B24H         LINE#         48
+  C:0B24H         LINE#         50
+  C:0B2EH         LINE#         51
+  C:0B2EH         LINE#         52
+  C:0B3CH         LINE#         53
+  C:0B43H         LINE#         54
+  -------         ENDPROC       _MSDELAY
+  -------         PROC          _LCD_CMD
+  D:0006H         SYMBOL        i
+  C:0B5CH         LINE#         61
+  C:0B5CH         LINE#         62
+  C:0B5CH         LINE#         63
+  C:0B5EH         LINE#         64
+  C:0B60H         LINE#         65
+  C:0B62H         LINE#         66
+  C:0B64H         LINE#         67
+  C:0B6BH         LINE#         68
+  C:0B6DH         LINE#         69
+  -------         ENDPROC       _LCD_CMD
+  -------         PROC          _LCD_WRITE_CHAR
+  D:0007H         SYMBOL        ch
+  C:0B6EH         LINE#         77
+  C:0B6EH         LINE#         78
+  C:0B6EH         LINE#         79
+  C:0B70H         LINE#         80
+  C:0B72H         LINE#         81
+  C:0B74H         LINE#         82
+  C:0B76H         LINE#         83
+  C:0B7DH         LINE#         84
+  C:0B7FH         LINE#         85
+  -------         ENDPROC       _LCD_WRITE_CHAR
+  -------         PROC          L?0048
+  -------         ENDPROC       L?0048
+  -------         PROC          _LCD_WRITE_STRING
+  D:0020H         SYMBOL        s
+  C:0AF6H         LINE#         93
+  C:0AFCH         LINE#         94
+  C:0AFCH         LINE#         95
+  C:0B07H         LINE#         96
+  C:0B07H         LINE#         97
+  C:0B18H         LINE#         98
+  C:0B1AH         LINE#         99
+  -------         ENDPROC       _LCD_WRITE_STRING
+  -------         PROC          L?0044
+  -------         ENDPROC       L?0044
+  -------         PROC          _TOSTRING
+  D:0016H         SYMBOL        str
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  03/14/2023  15:57:06  PAGE 5
+
+
+  D:0019H         SYMBOL        num
+  -------         DO            
+  D:001BH         SYMBOL        i
+  D:001DH         SYMBOL        rem
+  D:001FH         SYMBOL        len
+  D:0006H         SYMBOL        n
+  -------         ENDDO         
+  C:082FH         LINE#         11
+  C:0839H         LINE#         12
+  C:083EH         LINE#         13
+  C:0842H         LINE#         14
+  C:0846H         LINE#         15
+  C:084EH         LINE#         16
+  C:0855H         LINE#         17
+  C:0857H         LINE#         18
+  C:086DH         LINE#         19
+  C:087CH         LINE#         20
+  C:088BH         LINE#         21
+  C:08AFH         LINE#         22
+  C:08B9H         LINE#         23
+  -------         ENDPROC       _TOSTRING
+  -------         PROC          L?0045
+  -------         ENDPROC       L?0045
+  -------         PROC          _DISPLAY
+  D:0016H         SYMBOL        minute1
+  D:0019H         SYMBOL        second1
+  D:001CH         SYMBOL        min1
+  D:001EH         SYMBOL        sec1
+  C:0A52H         LINE#         26
+  C:0A58H         LINE#         27
+  C:0A58H         LINE#         28
+  C:0A5AH         LINE#         29
+  C:0A5DH         LINE#         31
+  C:0A63H         LINE#         32
+  C:0A6BH         LINE#         33
+  C:0A78H         LINE#         34
+  C:0A7BH         LINE#         35
+  C:0A7DH         LINE#         36
+  C:0A86H         LINE#         38
+  C:0A8FH         LINE#         40
+  C:0A95H         LINE#         41
+  C:0A9DH         LINE#         42
+  C:0AAAH         LINE#         43
+  C:0AADH         LINE#         44
+  C:0AAFH         LINE#         45
+  C:0AB8H         LINE#         47
+  -------         ENDPROC       _DISPLAY
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        minute
+  D:000AH         SYMBOL        second
+  D:000CH         SYMBOL        time
+  D:000EH         SYMBOL        high
+  D:0010H         SYMBOL        low
+  D:0012H         SYMBOL        min
+  D:0014H         SYMBOL        sec
+  -------         ENDDO         
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  03/14/2023  15:57:06  PAGE 6
+
+
+  C:098FH         LINE#         50
+  C:098FH         LINE#         55
+  C:0992H         LINE#         56
+  C:0995H         LINE#         57
+  C:0998H         LINE#         58
+  C:099AH         LINE#         59
+  C:099DH         LINE#         60
+  C:09A6H         LINE#         62
+  C:09A9H         LINE#         63
+  C:09ACH         LINE#         64
+  C:09AEH         LINE#         73
+  C:09AEH         LINE#         74
+  C:09B1H         LINE#         75
+  C:09B3H         LINE#         76
+  C:09BAH         LINE#         77
+  C:09C1H         LINE#         78
+  C:09C8H         LINE#         79
+  C:09D4H         LINE#         81
+  C:09E2H         LINE#         82
+  C:09E5H         LINE#         83
+  C:09E5H         LINE#         84
+  C:09E5H         LINE#         85
+  C:09E8H         LINE#         86
+  C:09F5H         LINE#         88
+  C:09F8H         LINE#         89
+  C:09F8H         LINE#         90
+  C:09FBH         LINE#         91
+  C:09FBH         LINE#         92
+  C:09FDH         LINE#         93
+  C:0A04H         LINE#         94
+  C:0A0BH         LINE#         95
+  C:0A12H         LINE#         96
+  C:0A1EH         LINE#         97
+  C:0A21H         LINE#         98
+  C:0A21H         LINE#         99
+  C:0A21H         LINE#         101
+  C:0A24H         LINE#         102
+  C:0A31H         LINE#         104
+  C:0A34H         LINE#         106
+  C:0A34H         LINE#         107
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        Q3
+
+  -------         MODULE        ?C?CLDPTR
+  C:08C9H         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+  -------         MODULE        ?C?CSTOPTR
+  C:08E2H         PUBLIC        ?C?CSTOPTR
+  -------         ENDMOD        ?C?CSTOPTR
+
+  -------         MODULE        ?C?SIDIV
+  C:0904H         PUBLIC        ?C?SIDIV
+  -------         ENDMOD        ?C?SIDIV
+
+  -------         MODULE        ?C?UIDIV
+  C:093AH         PUBLIC        ?C?UIDIV
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  03/14/2023  15:57:06  PAGE 7
+
+
+  -------         ENDMOD        ?C?UIDIV
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 02C9H BYTE (34%) *
+******************************************************************************
+
+Program Size: data=36.0 xdata=0 code=911
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

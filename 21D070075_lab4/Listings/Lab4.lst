@@ -1,0 +1,269 @@
+A51 MACRO ASSEMBLER  LAB4                                                                 01/31/2023 15:18:36 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\Lab4.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE Lab4.asm SET(SMALL) DEBUG PRINT(.\Listings\Lab4.lst) OBJECT(.\Objects\L
+                      ab4.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+0100                   4     MAIN:
+0100 3165              5     CALL TAKE_INP
+0102 31E1              6     CALL QUANT_ENC
+0104 5122              7     CALL LED_DISP
+0106 80FE              8     HERE:SJMP HERE
+0130                   9     ORG 130H
+                      10     
+0130                  11     delay_10sec:
+0130 C001             12     push 01h
+0132 7902             13     MOV R1,#2
+0134 313B             14     H5: ACALL delay_5sec
+0136 D9FC             15     DJNZ R1,H5
+0138 D001             16     POP 01h
+013A 22               17     RET
+                      18     
+013B                  19     delay_5sec:
+013B C001             20     push 01h
+013D 7914             21     MOV R1,#20
+013F 3146             22     H4: ACALL delay_250msec
+0141 D9FC             23     DJNZ R1,H4
+0143 D001             24     pop 01h
+0145 22               25     RET
+                      26     
+0146                  27     delay_250msec:
+0146 C001             28     push 01h
+0148 79FA             29     MOV R1,#250
+014A 3151             30     H3: ACALL delay_1ms
+014C D9FC             31     DJNZ R1,H3
+014E D001             32     pop 01h
+0150 22               33     RET
+                      34     
+0151                  35     delay_1ms:
+0151 C000             36     push 00h
+0153 7804             37     mov r0, #4
+0155 315C             38     h2: acall delay_250us
+0157 D8FC             39     djnz r0, h2
+0159 D000             40     pop 00h
+015B 22               41     ret
+                      42     
+015C                  43     delay_250us:
+015C C000             44     push 00h
+015E 78F4             45     mov r0, #244
+0160 D8FE             46     h1: djnz r0, h1
+0162 D000             47     pop 00h
+0164 22               48     ret
+                      49     
+0165                  50     TAKE_INP:
+                      51     
+0165 7860             52     MOV R0,#60H
+0167 75901F           53     MOV P1,#1FH
+                      54     
+016A 120130           55     LCALL delay_10sec
+016D B294             56     CPL P1.4
+016F 7400             57     MOV A,#0H
+A51 MACRO ASSEMBLER  LAB4                                                                 01/31/2023 15:18:36 PAGE     2
+
+0171 4590             58     ORL A,P1
+0173 C4               59     SWAP A
+0174 F6               60     MOV @R0,A
+0175 75902F           61     MOV P1,#2FH
+0178 3130             62     CALL delay_10sec
+017A B295             63     CPL P1.5
+017C 7400             64     MOV A,#0H
+017E 4590             65     ORL A,P1
+0180 D6               66     XCHD A,@R0
+0181 E6               67     MOV A,@R0
+0182 C4               68     SWAP A
+0183 F6               69     MOV @R0,A
+                      70     
+                      71     
+0184 08               72     INC R0
+0185 75903F           73     MOV P1,#3FH
+                      74     
+0188 120130           75     LCALL delay_10sec
+018B B294             76     CPL P1.4
+018D B295             77     CPL P1.5
+018F 7400             78     MOV A,#0H
+0191 4590             79     ORL A,P1
+0193 C4               80     SWAP A
+0194 F6               81     MOV @R0,A
+0195 75900F           82     MOV P1,#0FH
+0198 3130             83     CALL delay_10sec
+019A 7400             84     MOV A,#0H
+019C 4590             85     ORL A,P1
+019E D6               86     XCHD A,@R0
+019F E6               87     MOV A,@R0
+01A0 C4               88     SWAP A
+01A1 F6               89     MOV @R0,A
+                      90     
+                      91     
+01A2 08               92     INC R0
+01A3 75901F           93     MOV P1,#1FH
+                      94     
+01A6 120130           95     LCALL delay_10sec
+01A9 B294             96     CPL P1.4
+01AB 7400             97     MOV A,#0H
+01AD 4590             98     ORL A,P1
+01AF C4               99     SWAP A
+01B0 F6              100     MOV @R0,A
+01B1 75902F          101     MOV P1,#2FH
+01B4 120130          102     LCALL delay_10sec
+01B7 B295            103     CPL P1.5
+01B9 7400            104     MOV A,#0H
+01BB 4590            105     ORL A,P1
+01BD D6              106     XCHD A,@R0
+01BE E6              107     MOV A,@R0
+01BF C4              108     SWAP A
+01C0 F6              109     MOV @R0,A
+                     110     
+                     111     
+01C1 08              112     INC R0
+01C2 75903F          113     MOV P1,#3FH
+                     114     
+01C5 120130          115     LCALL delay_10sec
+01C8 B294            116     CPL P1.4
+01CA B295            117     CPL P1.5
+01CC 7400            118     MOV A,#0H
+01CE 4590            119     ORL A,P1
+01D0 C4              120     SWAP A
+01D1 F6              121     MOV @R0,A
+01D2 75900F          122     MOV P1,#0FH
+01D5 120130          123     LCALL delay_10sec
+A51 MACRO ASSEMBLER  LAB4                                                                 01/31/2023 15:18:36 PAGE     3
+
+01D8 7400            124     MOV A,#0H
+01DA 4590            125     ORL A,P1
+01DC D6              126     XCHD A,@R0
+01DD E6              127     MOV A,@R0
+01DE C4              128     SWAP A
+01DF F6              129     MOV @R0,A
+                     130     
+01E0 22              131     RET
+                     132     
+01E1                 133     QUANT_ENC:
+01E1 7870            134     MOV R0,#70H
+01E3 7960            135     MOV R1,#60H 
+                     136     
+01E5                 137     loop1:
+01E5 E7              138     MOV A,@R1
+01E6 B40004          139     CJNE A,#00H,loop2  
+01E9 7605            140     MOV @R0,#05H  
+01EB 802D            141     JMP END0
+                     142     
+01ED C3              143     loop2: CLR C
+01EE B40A04          144     CJNE A,#0AH, subloop2  
+01F1 760F            145     MOV @R0,#0FH  
+01F3 8025            146     JMP END0
+                     147     
+01F5                 148     subloop2:
+01F5 5004            149     JNC next
+01F7 7605            150     MOV @R0,#05H
+01F9 801F            151     JMP END0
+                     152     
+01FB C3              153     next:CLR C
+01FC B41404          154     CJNE A,#14H ,subloop3  
+01FF 7619            155     MOV @R0,#19H  
+0201 8017            156     JMP END0
+                     157     
+0203                 158     subloop3:
+0203 5004            159     JNC next1
+0205 760F            160     MOV @R0,#0FH
+0207 8011            161     JMP END0
+                     162     
+0209 B41E04          163     next1:CJNE A,#1EH,subloop4  
+020C 7623            164     MOV @R0,#23H  
+020E 800A            165     JMP END0
+                     166     
+0210                 167     subloop4:
+0210 5004            168     JNC next2
+0212 7619            169     MOV @R0,#19H
+0214 8004            170     JMP END0
+                     171     
+0216                 172     next2:
+0216 7623            173     MOV @R0,#23H
+0218 8000            174     JMP END0
+                     175     
+021A                 176     END0:
+                     177     
+021A B87300          178     CJNE R0,#73H,CLIMAX0
+021D                 179     CLIMAX0:
+021D 09              180     INC R1
+021E 08              181     INC R0
+021F 40C4            182     JC loop1
+0221 22              183     RET
+                     184     
+0222                 185     LED_DISP:
+0222 7870            186     MOV R0,#70H
+0224 759000          187     ENCODE_LOOP: MOV P1,#0H
+0227 B60504          188                  CJNE @R0,#05H,ENCODE1
+022A D294            189                  SETB P1.4
+A51 MACRO ASSEMBLER  LAB4                                                                 01/31/2023 15:18:36 PAGE     4
+
+022C 8012            190                              JMP END1
+022E B60F04          191                              ENCODE1:CJNE @R0,#0FH,ENCODE2
+0231 D295            192                              SETB P1.5
+0233 800B            193                              JMP END1
+0235 B61904          194                              ENCODE2:CJNE @R0,#19H,ENCODE3
+0238 D296            195                              SETB P1.6
+023A 8004            196                              JMP END1
+023C D297            197                              ENCODE3: SETB P1.7
+023E 8000            198                              JMP END1
+0240 12013B          199     END1: LCALL delay_5sec
+0243 B87300          200          CJNE R0,#73H,CLIMAX1
+0246                 201              CLIMAX1:
+0246 08              202          INC R0
+0247 40DB            203          JC ENCODE_LOOP
+0249 7870            204              MOV R0,#70H
+024B 80D5            205              SJMP LED_DISP
+024D 22              206              RET     
+                     207     END
+A51 MACRO ASSEMBLER  LAB4                                                                 01/31/2023 15:18:36 PAGE     5
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+CLIMAX0. . . . . .  C ADDR   021DH   A   
+CLIMAX1. . . . . .  C ADDR   0246H   A   
+DELAY_10SEC. . . .  C ADDR   0130H   A   
+DELAY_1MS. . . . .  C ADDR   0151H   A   
+DELAY_250MSEC. . .  C ADDR   0146H   A   
+DELAY_250US. . . .  C ADDR   015CH   A   
+DELAY_5SEC . . . .  C ADDR   013BH   A   
+ENCODE1. . . . . .  C ADDR   022EH   A   
+ENCODE2. . . . . .  C ADDR   0235H   A   
+ENCODE3. . . . . .  C ADDR   023CH   A   
+ENCODE_LOOP. . . .  C ADDR   0224H   A   
+END0 . . . . . . .  C ADDR   021AH   A   
+END1 . . . . . . .  C ADDR   0240H   A   
+H1 . . . . . . . .  C ADDR   0160H   A   
+H2 . . . . . . . .  C ADDR   0155H   A   
+H3 . . . . . . . .  C ADDR   014AH   A   
+H4 . . . . . . . .  C ADDR   013FH   A   
+H5 . . . . . . . .  C ADDR   0134H   A   
+HERE . . . . . . .  C ADDR   0106H   A   
+LED_DISP . . . . .  C ADDR   0222H   A   
+LOOP1. . . . . . .  C ADDR   01E5H   A   
+LOOP2. . . . . . .  C ADDR   01EDH   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+NEXT . . . . . . .  C ADDR   01FBH   A   
+NEXT1. . . . . . .  C ADDR   0209H   A   
+NEXT2. . . . . . .  C ADDR   0216H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+QUANT_ENC. . . . .  C ADDR   01E1H   A   
+SUBLOOP2 . . . . .  C ADDR   01F5H   A   
+SUBLOOP3 . . . . .  C ADDR   0203H   A   
+SUBLOOP4 . . . . .  C ADDR   0210H   A   
+TAKE_INP . . . . .  C ADDR   0165H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

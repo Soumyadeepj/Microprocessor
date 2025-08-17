@@ -1,0 +1,169 @@
+A51 MACRO ASSEMBLER  Q_1                                                                  02/21/2023 22:51:28 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\Q_1.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE Q_1.asm SET(SMALL) DEBUG PRINT(.\Listings\Q_1.lst) OBJECT(.\Objects\Q_1
+                      .obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+0100                   4     MAIN:
+0100 3169              5     CALL FIND_D
+0102 80FE              6     HERE:SJMP HERE
+0130                   7     ORG 130H
+                       8     
+0130                   9     delay_5sec:
+0130 C001             10     push 01h
+0132 7914             11     MOV R1,#20
+0134 120148           12     H4: LCALL delay_250msec
+0137 D9FB             13     DJNZ R1,H4
+0139 D001             14     pop 01h
+013B 22               15     RET
+                      16     
+013C                  17     delay_1sec:
+013C C001             18     push 01h
+013E 7904             19     MOV R1,#4
+0140 120148           20     H5: LCALL delay_250msec
+0143 D9FB             21     DJNZ R1,H5
+0145 D001             22     pop 01h
+0147 22               23     RET
+                      24     
+0148                  25     delay_250msec:
+0148 C001             26     push 01h
+014A 79FA             27     MOV R1,#250
+014C 120154           28     H3: LCALL delay_1ms
+014F D9FB             29     DJNZ R1,H3
+0151 D001             30     pop 01h
+0153 22               31     RET
+                      32     
+0154                  33     delay_1ms:
+0154 C000             34     push 00h
+0156 7804             35     mov r0, #4
+0158 120160           36     h2: Lcall delay_250us
+015B D8FB             37     djnz r0, h2
+015D D000             38     pop 00h
+015F 22               39     ret
+                      40     
+0160                  41     delay_250us:
+0160 C000             42     push 00h
+0162 78F4             43     mov r0, #244
+0164 D8FE             44     h1: djnz r0, h1
+0166 D000             45     pop 00h
+0168 22               46     ret
+                      47     
+                      48     
+0169                  49     FIND_D:
+0169 7FEE             50     mov r7,#-18
+016B 7412             51     MOV A,#18
+016D 75F00C           52     MOV B,#12
+0170 A4               53     MUL AB
+0171 F570             54     MOV 70H,A
+0173 75715B           55     MOV 71H,#91
+                      56     
+0176 7800             57     MOV R0,#0
+A51 MACRO ASSEMBLER  Q_1                                                                  02/21/2023 22:51:28 PAGE     2
+
+0178 7C00             58     MOV R4,#0
+                      59     
+017A                  60     FIRST_LOOP:
+017A 7C00             61     MOV R4,#0
+017C 08               62     INC R0
+017D C3               63     CLR C
+017E C2D2             64     CLR OV
+0180 88F0             65     MOV B,R0
+0182 E570             66     MOV A,70H
+0184 A4               67     MUL AB
+0185 C2D2             68     CLR OV
+0187 2401             69     ADD A,#1
+0189 F9               70     MOV R1,A
+                      71     
+018A 4000             72     JC LOOP1
+018C                  73     LOOP1:
+018C E5F0             74     MOV A,B
+018E C2D2             75     CLR OV
+0190 3400             76     ADDC A,#0
+0192 FB               77     MOV R3,A
+0193 C3               78     CLR C
+0194 C2D2             79     CLR OV
+                      80     
+                      81     
+0196                  82     AGAIN_SUBB:
+0196 0C               83     INC R4
+0197 E9               84     MOV A,R1
+0198 9571             85     SUBB A,71H
+019A F9               86     MOV R1,A
+019B 4000             87     JC LOOP2
+                      88     
+019D                  89     LOOP2:
+019D EB               90     MOV A,R3
+019E 9400             91     SUBB A,#0
+01A0 FB               92     MOV R3,A
+01A1 40D7             93     JC FIRST_LOOP
+                      94     
+01A3 B900F0           95     CJNE R1,#0,AGAIN_SUBB  
+01A6 BB00ED           96     CJNE R3,#0,AGAIN_SUBB  
+                      97     
+01A9 8874             98     MOV 74H,R0  
+01AB 8C75             99     MOV 75H,R4  
+01AD 8C72            100     MOV 72H,R4  
+01AF EC              101     MOV A,R4
+01B0 7873            102     MOV R0,#73H
+01B2 757300          103     MOV 73H,#0
+01B5 D6              104     XCHD A,@R0
+01B6 75900F          105     MOV P1,#0FH
+01B9 F590            106     MOV P1,A  
+01BB 120130          107     LCALL delay_5sec
+01BE 75900F          108     MOV P1,#0FH
+01C1 12013C          109     LCALL delay_1sec
+01C4 E573            110     MOV A,73H
+01C6 C4              111     SWAP A
+01C7 F590            112     MOV P1,A  
+01C9 120130          113     LCALL delay_5sec
+01CC 75900F          114     MOV P1,#0FH
+01CF 12013C          115     LCALL delay_1sec
+01D2 22              116     RET
+                     117     END
+                             
+                             
+                             
+                             
+                             
+                             
+A51 MACRO ASSEMBLER  Q_1                                                                  02/21/2023 22:51:28 PAGE     3
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+AGAIN_SUBB . . . .  C ADDR   0196H   A   
+B. . . . . . . . .  D ADDR   00F0H   A   
+DELAY_1MS. . . . .  C ADDR   0154H   A   
+DELAY_1SEC . . . .  C ADDR   013CH   A   
+DELAY_250MSEC. . .  C ADDR   0148H   A   
+DELAY_250US. . . .  C ADDR   0160H   A   
+DELAY_5SEC . . . .  C ADDR   0130H   A   
+FIND_D . . . . . .  C ADDR   0169H   A   
+FIRST_LOOP . . . .  C ADDR   017AH   A   
+H1 . . . . . . . .  C ADDR   0164H   A   
+H2 . . . . . . . .  C ADDR   0158H   A   
+H3 . . . . . . . .  C ADDR   014CH   A   
+H4 . . . . . . . .  C ADDR   0134H   A   
+H5 . . . . . . . .  C ADDR   0140H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+LOOP1. . . . . . .  C ADDR   018CH   A   
+LOOP2. . . . . . .  C ADDR   019DH   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+OV . . . . . . . .  B ADDR   00D0H.2 A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

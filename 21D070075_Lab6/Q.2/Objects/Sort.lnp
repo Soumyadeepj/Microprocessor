@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\Sort.obj" 
+TO ".\Objects\Sort" 
+PRINT(".\Listings\Sort.m51") RAMSIZE(256) 

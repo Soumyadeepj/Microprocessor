@@ -1,0 +1,117 @@
+C51 COMPILER V9.60.7.0   Q1                                                                04/08/2023 17:07:34 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE Q1
+OBJECT MODULE PLACED IN .\Objects\Q1.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE Q1.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\Q1.lst
+                    -) TABS(2) OBJECT(.\Objects\Q1.obj)
+
+line level    source
+
+   1          #include <at89c5131.h>
+   2          #include "lcd.h"
+   3          #include <stdio.h>
+   4          sbit LED2=P3^6;
+   5          
+   6          void timer1_isr () interrupt 3
+   7          {
+   8   1         LED2 = ~LED2;
+   9   1         TH1=0xFF;
+  10   1         TL1=0xFE;
+  11   1         //Reload values for TH1 and TL1. Start timer 1.
+  12   1         
+  13   1      }
+  14          
+  15          
+  16          void tostring(char str[], int num)
+  17          { int i, rem, len = 0, n;
+  18   1          n = num;
+  19   1          while (n != 0)
+  20   1          {   len++;
+  21   2              n /= 10;
+  22   2          }
+  23   1          for (i = 0; i < len; i++)
+  24   1          {   rem = num % 10;
+  25   2              num = num / 10;
+  26   2              str[len - (i + 1)] = rem + '\0';  // we add rem to the ascii value to get corresponding  ascii val
+             -ue of rem
+  27   2          }
+  28   1          str[len] = '\0';                    //store null character to stop the character array.
+  29   1        }
+  30          
+  31          
+  32           
+  33          void main(){
+  34   1        unsigned long int  p,q,p1,p0,q1,q0,r0,r1,r2,r;
+  35   1        unsigned char prod1[9];
+  36   1         unsigned char Time[5];
+  37   1        int time,high,low;
+  38   1        //Algorithm designed by Elizabeth:
+  39   1        //timer 0
+  40   1        TMOD= 0x15;                              //counter 0 in mode one timer 1 in mode 1
+  41   1        TH0=0x00;
+  42   1        TL0=0x00;
+  43   1        TR0=1;
+  44   1        
+  45   1        TH1=0xFF;
+  46   1        TL1=0xFE;
+  47   1        ET1 = 1;
+  48   1        EA = 1;  //activate global interrupts
+  49   1        TR1 = 1; //start timer 1
+  50   1      
+  51   1        
+  52   1        p=9653;
+  53   1        q=43801;
+C51 COMPILER V9.60.7.0   Q1                                                                04/08/2023 17:07:34 PAGE 2   
+
+  54   1        p1= p/10;
+  55   1        p0=p%10;
+  56   1        q1=q/10;
+  57   1        q0=q%10;
+  58   1        r0=p0*q0;
+  59   1        r1=(p0+p1)*(q0+q1);
+  60   1        r2=p1*q1;
+  61   1        r= r0 + (r1 - r0 - r2)*10 + r2*100;
+  62   1        
+  63   1        TR0=0;
+  64   1        high=(int)TH0;
+  65   1        high=high*256;
+  66   1        low=(int)TL0;
+  67   1        time=high+low;
+  68   1        
+  69   1        tostring(Time,time);
+  70   1        
+  71   1        tostring(prod1,r);
+  72   1        
+  73   1        lcd_init();
+  74   1        lcd_cmd(0x81);                          //Move cursor to first line
+  75   1        msdelay(4);
+  76   1        lcd_write_string("Prod1=");
+  77   1        lcd_write_string(prod1);
+  78   1        
+  79   1        
+  80   1        lcd_cmd(0xC0);                          //Move cursor to 2nd line of LCD
+  81   1        msdelay(4);
+  82   1        lcd_write_string("Time1=");
+  83   1        lcd_write_string(Time);
+  84   1        lcd_write_string("us");
+  85   1        while(1);
+  86   1      }
+  87            
+  88            
+  89            
+  90            
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    796    ----
+   CONSTANT SIZE    =     17    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      68
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,76 @@
+A51 MACRO ASSEMBLER  LAB2_Q2                                                              01/17/2023 00:08:58 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+NO OBJECT MODULE REQUESTED
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE Lab2_Q2.asm SET(SMALL) DEBUG PRINT(.\Listings\Lab2_Q2.lst) OBJECT(.\Obj
+                      ects\Lab2_Q2.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+0100                   4     MAIN:
+0100 3130              5     CALL DET
+0102 80FE              6     HERE: SJMP HERE
+0130                   7     ORG 130H
+                       8             
+0130                   9     DET:
+0130 A860             10     MOV R0,60H
+0132 E561             11     MOV A,61H
+0134 8562F0           12     MOV B,62H
+0137 A963             13     MOV R1,63H
+0139 A4               14     MUL AB
+                      15     
+013A                  16     MOV R3 A
+*** ________________________________^
+*** ERROR #A9 IN 16 (Lab2_Q2.asm, LINE 16): SYNTAX ERROR
+013B                  17     MOV R4 B
+*** ________________________________^
+*** ERROR #A9 IN 17 (Lab2_Q2.asm, LINE 17): SYNTAX ERROR
+013D                  18     MOV A R0
+*** _______________________________^
+*** ERROR #A9 IN 18 (Lab2_Q2.asm, LINE 18): SYNTAX ERROR
+013E                  19     MOV B R1
+*** _______________________________^
+*** ERROR #A9 IN 19 (Lab2_Q2.asm, LINE 19): SYNTAX ERROR
+0140 A4               20     MUL AB
+                      21     \\SUBTRACTION
+*** _________________________^
+*** __________________________^
+*** ERROR #A9 IN 21 (Lab2_Q2.asm, LINE 21): SYNTAX ERROR
+*** ERROR #A3 IN 21 (Lab2_Q2.asm, LINE 21): ILLEGAL CHARACTER
+0141 C3               22     CLR C
+0142 9B               23     SUBB A,R3
+0143                  24     MOV 71H A
+*** _________________________________^
+*** ERROR #A9 IN 24 (Lab2_Q2.asm, LINE 24): SYNTAX ERROR
+0145 E5F0             25     MOV A,B
+0147 9C               26     SUBB A,R4
+0148 F570             27     MOV 70H,A
+                      28     
+014A 22               29     RET
+                      30     END
+                             
+                             
+                             
+A51 MACRO ASSEMBLER  LAB2_Q2                                                              01/17/2023 00:08:58 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+DET. . . . . . . .  C ADDR   0130H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+SUBTRACTION. . . .    ----   -----       
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 7 ERROR(S)

@@ -1,0 +1,64 @@
+A51 MACRO ASSEMBLER  LAB3_Q2                                                              01/24/2023 16:10:20 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\Lab3_Q2.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE Lab3_Q2.asm SET(SMALL) DEBUG PRINT(.\Listings\Lab3_Q2.lst) OBJECT(.\Obj
+                      ects\Lab3_Q2.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+0100                   4     MAIN:
+0100 3130              5     CALL FILT
+0102 80FE              6     HERE:SJMP HERE
+0130                   7     ORG 130H
+                       8             
+0130                   9     FILT:
+0130 755D00           10     MOV 5Dh, #00h
+0133 755E00           11     MOV 5Eh, #00h
+0136 755F00           12     MOV 5Fh, #00h
+0139 7860             13     MOV R0, #60h
+013B 7970             14     MOV R1, #70h
+013D 7A08             15     MOV R2, #08h
+                      16     
+013F                  17     loop:
+013F 75F004           18     MOV B, #04h
+0142 E6               19     MOV A, @R0
+0143 18               20     DEC R0
+0144 26               21     ADD A, @R0
+0145 18               22     DEC R0
+0146 26               23     ADD A, @R0
+0147 18               24     DEC R0
+0148 26               25     ADD A, @R0
+0149 84               26     DIV AB
+014A F7               27     MOV @R1, A
+014B 08               28     INC R0
+014C 08               29     INC R0
+014D 08               30     INC R0
+014E 08               31     INC R0
+014F 09               32     INC R1
+0150 DAED             33     DJNZ R2, loop
+0152 22               34     RET
+                      35     END
+A51 MACRO ASSEMBLER  LAB3_Q2                                                              01/24/2023 16:10:20 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+FILT . . . . . . .  C ADDR   0130H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+LOOP . . . . . . .  C ADDR   013FH   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

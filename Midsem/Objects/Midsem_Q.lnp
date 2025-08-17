@@ -1,0 +1,3 @@
+".\Objects\Q_1.obj" 
+TO ".\Objects\Midsem_Q.1" 
+PRINT(".\Listings\Midsem_Q.m51") RAMSIZE(256) 

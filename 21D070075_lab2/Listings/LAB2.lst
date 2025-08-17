@@ -1,0 +1,88 @@
+A51 MACRO ASSEMBLER  LAB2                                                                 01/16/2023 19:54:51 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\LAB2.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE LAB2.ASM SET(SMALL) DEBUG PRINT(.\Listings\LAB2.lst) OBJECT(.\Objects\L
+                      AB2.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020100            3     LJMP MAIN
+0100                   4     ORG 100H                   
+0100                   5     MAIN:
+0100 3130              6     CALL SORT
+0102 80FE              7     HERE: SJMP HERE
+0130                   8     ORG 130H
+                       9     
+0130                  10     SORT:
+                      11     
+0130 756014           12     MOV 60H,#14H
+0133 756169           13     MOV 61H,#69H
+0136 756226           14     MOV 62H,#26H
+0139 75635B           15     MOV 63H,#5BH
+013C 75647F           16     MOV 64H,#7FH
+013F 75651A           17     MOV 65H,#1AH
+0142 756600           18     MOV 66H,#00H
+0145 756705           19     MOV 67H,#05H
+                      20     
+0148 7A07             21     MOV R2,#7H
+014A 7860             22     FOR1:MOV R0,#60H
+014C 7961             23              MOV R1,#61H
+014E AB02             24              MOV R3,02H
+0150                  25              FOR2:
+0150 C3               26                       CLR C
+0151 E6               27                       MOV A,@R0
+0152 FC               28                       MOV R4,A
+0153 97               29                       SUBB A,@R1
+                      30                       
+0154 5000             31                       JNC STOP
+0156 E7               32                       STOP:MOV A,@R1
+0157 5000             33                       JNC STOP1
+0159 CC               34                       STOP1:XCH A,R4
+015A 5000             35                   JNC STOP2
+015C A604             36                       STOP2:MOV @R0,04H
+015E 5000             37               JNC STOP3
+0160 F7               38                       STOP3:MOV @R1,A
+                      39                   
+0161 08               40                       INC R0
+0162 09               41                       INC R1
+0163 DBEB             42                       DJNZ R3,FOR2
+0165 DAE3             43              DJNZ R2,FOR1
+                      44              
+0167 856070           45     MOV 70H,60H
+016A 856171           46     MOV 71H,61H
+016D 856272           47     MOV 72H,62H
+0170 856373           48     MOV 73H,63H
+0173 856474           49     MOV 74H,64H
+0176 856575           50     MOV 75H,65H
+0179 856676           51     MOV 76H,66H
+017C 856777           52     MOV 77H,67H
+                      53     
+017F 22               54     RET
+                      55     END
+A51 MACRO ASSEMBLER  LAB2                                                                 01/16/2023 19:54:51 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+FOR1 . . . . . . .  C ADDR   014AH   A   
+FOR2 . . . . . . .  C ADDR   0150H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+SORT . . . . . . .  C ADDR   0130H   A   
+STOP . . . . . . .  C ADDR   0156H   A   
+STOP1. . . . . . .  C ADDR   0159H   A   
+STOP2. . . . . . .  C ADDR   015CH   A   
+STOP3. . . . . . .  C ADDR   0160H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

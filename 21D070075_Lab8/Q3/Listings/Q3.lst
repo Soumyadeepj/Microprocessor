@@ -1,0 +1,139 @@
+C51 COMPILER V9.60.7.0   Q3                                                                03/14/2023 15:57:06 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE Q3
+OBJECT MODULE PLACED IN .\Objects\Q3.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE Q3.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\Q3.lst
+                    -) TABS(2) OBJECT(.\Objects\Q3.obj)
+
+line level    source
+
+   1          #include <at89c5131.h>
+   2          #include <stdio.h>
+   3          #include <string.h>
+   4          #include <math.h>
+   5          #include "lcd.h"
+   6          
+   7          
+   8          sbit sw=P1^0;
+   9          sbit LED2=P3^7;
+  10          
+  11          void tostring(char str[], int num)
+  12          { int i, rem, len = 0, n;
+  13   1          n = num;
+  14   1          while (n != 0)
+  15   1          {   len++;
+  16   2              n /= 10;
+  17   2          }
+  18   1          for (i = 0; i < len; i++)
+  19   1          {   rem = num % 10;
+  20   2              num = num / 10;
+  21   2              str[len - (i + 1)] = rem + '0';  // we add rem to the ascii value to get corresponding  ascii valu
+             -e of rem
+  22   2          }
+  23   1          str[len] = '\0';                    //store null character to stop the character array.
+  24   1        }
+  25          
+  26          void display(unsigned char minute1[],unsigned char second1[],int min1,int sec1)
+  27          { 
+  28   1        lcd_cmd(0xC5);                          
+  29   1        msdelay(4);
+  30   1      
+  31   1        if(min1==0){
+  32   2        lcd_write_string("00");}
+  33   1        else if(min1<10){
+  34   2          lcd_write_string("0");
+  35   2          lcd_write_string(minute1);}
+  36   1        else lcd_write_string(minute1);
+  37   1          
+  38   1        lcd_write_string(":");
+  39   1          
+  40   1        if(sec1==0){
+  41   2        lcd_write_string("00");}
+  42   1        else if(sec1<10){
+  43   2          lcd_write_string("0");
+  44   2          lcd_write_string(second1);}
+  45   1          else lcd_write_string(second1);
+  46   1      
+  47   1      }
+  48            
+  49          //Main function
+  50          void main(void){
+  51   1      unsigned char minute[2],second[2];
+  52   1      int time,high,low,min,sec;
+  53   1      
+C51 COMPILER V9.60.7.0   Q3                                                                03/14/2023 15:57:06 PAGE 2   
+
+  54   1      //storing the values
+  55   1      P1=0xff;                                //initialise to take input
+  56   1      P3=0xff;  
+  57   1      lcd_init();
+  58   1      lcd_cmd(0x80);                          //Move cursor to first line
+  59   1      msdelay(4);
+  60   1      lcd_write_string("   STOP-WATCH   ");
+  61   1        
+  62   1      TMOD= 0x05;                              //counter 0 in mode one timer 1 in mode 1
+  63   1      TH0=0x00;
+  64   1      TL0=0x00;
+  65   1        
+  66   1      //timer1
+  67   1      //TH1=0xBE;
+  68   1      //TL1=0xC4;
+  69   1      //ET1 = 1;
+  70   1      //EA = 1;                                  //activate global interrupts
+  71   1      //TR1 = 1;                                 //start timer 1
+  72   1        
+  73   1      while(1){
+  74   2      if(sw==1)
+  75   2        {TR0=1;                               //counter on
+  76   3        high=(int)TH0;
+  77   3        high=high*256;
+  78   3        low=(int)TL0;
+  79   3        time=high+low;
+  80   3          
+  81   3        if(time%60==0){
+  82   4           time=time/60;
+  83   4           min=time/60;
+  84   4           sec=time%60;
+  85   4           tostring(minute,min);
+  86   4           tostring(second,sec);
+  87   4          
+  88   4           display(minute,second,min,sec);   //display time
+  89   4           }
+  90   3        }
+  91   2      else{
+  92   3        TR0=0;                              //counter off
+  93   3        high=(int)TH0;
+  94   3        high=high*256;
+  95   3        low=(int)TL0;
+  96   3        time=high+low;
+  97   3        time=time/60;
+  98   3        min=time/60;
+  99   3        sec=time%60;
+ 100   3        
+ 101   3        tostring(minute,min);
+ 102   3        tostring(second,sec);
+ 103   3        
+ 104   3        display(minute,second,min,sec);
+ 105   3          
+ 106   3        }
+ 107   2      }
+ 108   1      }
+ 109            
+ 110          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    674    ----
+   CONSTANT SIZE    =     24    ----
+C51 COMPILER V9.60.7.0   Q3                                                                03/14/2023 15:57:06 PAGE 3   
+
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      38
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

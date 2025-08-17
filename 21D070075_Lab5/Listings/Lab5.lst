@@ -1,0 +1,223 @@
+A51 MACRO ASSEMBLER  LAB5                                                                 02/07/2023 15:33:53 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\Lab5.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE Lab5.asm SET(SMALL) DEBUG PRINT(.\Listings\Lab5.lst) OBJECT(.\Objects\L
+                      ab5.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+0100                   4     MAIN:
+0100 3191              5     CALL TAKE_INP
+0102 3196              6     CALL CHECK_INP
+0104 31AD              7     CALL SOUND
+0106 020100            8     LJMP MAIN
+0130                   9     ORG 130H
+                      10     
+0130                  11     delay_255hz:
+0130 C000             12     push 00h
+0132 7804             13     mov r0, #4   
+0134 3160             14     h2: acall delay_500us
+0136 D8FC             15     djnz r0, h2
+0138 D000             16     pop 00h
+013A 22               17     ret
+                      18     
+013B                  19     delay_290hz:
+013B C000             20     push 00h
+013D 7803             21     mov r0, #3   
+013F 3160             22     h3: acall delay_500us
+0141 D8FC             23     djnz r0,h3
+0143 3188             24     acall delay_250us
+0145 D000             25     pop 00h
+0147 22               26     ret
+                      27     
+0148                  28     delay_325hz:
+0148 C000             29     push 00h
+014A 7803             30     mov r0, #3    
+014C 3160             31     h4: acall delay_500us
+014E D8FC             32     djnz r0,h4
+0150 317F             33     acall delay_50us
+0152 D000             34     pop 00h
+0154 22               35     ret
+                      36     
+0155                  37     delay_345hz:
+0155 C000             38     push 00h
+0157 7803             39     mov r0,#3    
+0159 316B             40     h5: acall delay_500us1
+015B D8FC             41     djnz r0,h5
+015D D000             42     pop 00h
+015F 22               43     ret
+                      44     
+0160                  45     delay_500us:
+0160 C000             46     push 00h
+0162 7802             47     mov r0,#2
+0164 3188             48     h6: acall delay_250us
+0166 D8FC             49     djnz r0, h6
+0168 D000             50     pop 00h
+016A 22               51     ret
+                      52     
+016B                  53     delay_500us1:
+016B C000             54     push 00h
+016D 7802             55     mov r0,#2
+016F 3176             56     h8: acall delay_250us1
+0171 D8FC             57     djnz r0, h8
+A51 MACRO ASSEMBLER  LAB5                                                                 02/07/2023 15:33:53 PAGE     2
+
+0173 D000             58     pop 00h
+0175 22               59     ret
+                      60     
+0176                  61     delay_250us1:
+0176 C000             62     push 00h
+0178 78E3             63     mov r0,#227
+017A D8FE             64     h9: djnz r0, h9
+017C D000             65     pop 00h
+017E 22               66     ret
+                      67     
+017F                  68     delay_50us:
+017F C000             69     push 00h
+0181 7838             70     mov r0,#56
+0183 D8FE             71     h7: djnz r0, h7
+0185 D000             72     pop 00h
+0187 22               73     ret
+                      74     
+0188                  75     delay_250us:
+0188 C000             76     push 00h
+018A 78EB             77     mov r0,#235
+018C D8FE             78     h1: djnz r0, h1
+018E D000             79     pop 00h
+0190 22               80     ret
+                      81     
+                      82     
+0191                  83     TAKE_INP:
+                      84     
+                      85     
+0191 AA90             86     MOV R2, P1
+0193 53020F           87     ANL 02h, #0Fh
+                      88     
+0196                  89     CHECK_INP:
+0196 7B01             90     MOV R3, #01h
+0198 7C03             91     MOV R4, #03h
+019A 7D07             92     MOV R5, #07h
+019C 7E0F             93     MOV R6, #0Fh
+019E 7F04             94     MOV R7, #04
+01A0 7803             95     MOV R0, #03h
+01A2                  96     loop:
+01A2 EA               97     MOV A, R2
+01A3 C3               98     CLR C
+01A4 96               99     SUBB A, @R0
+01A5 6003            100     JZ MR1
+01A7 08              101     INC R0
+01A8 DFF8            102     djnz R7, loop
+01AA                 103     MR1:
+01AA E6              104     MOV A, @R0
+01AB F9              105     MOV R1, A
+01AC 22              106     RET
+                     107     
+01AD                 108     SOUND:
+01AD 7A01            109     MOV R2, #01
+01AF 7B02            110     MOV R3, #02
+01B1 7C03            111     MOV R4, #03
+01B3 7D04            112     MOV R5, #04
+                     113     
+01B5 EF              114     MOV A, R7
+01B6 C3              115     CLR C
+01B7 9D              116     SUBB A, R5
+01B8 600F            117     JZ PLAY_SA
+                     118     
+01BA EF              119     MOV A, R7
+01BB C3              120     CLR C
+01BC 9C              121     SUBB A, R4
+01BD 6017            122     JZ PLAY_RE
+                     123     
+A51 MACRO ASSEMBLER  LAB5                                                                 02/07/2023 15:33:53 PAGE     3
+
+01BF EF              124     MOV A, R7
+01C0 C3              125     CLR C
+01C1 9B              126     SUBB A, R3
+01C2 601F            127     JZ PLAY_GA
+                     128     
+01C4 EF              129     MOV A, R7
+01C5 C3              130     CLR C
+01C6 9A              131     SUBB A, R2
+01C7 6027            132     JZ PLAY_MA
+                     133     
+01C9                 134     PLAY_SA:
+01C9 B287            135     CPL P0.7
+01CB 120130          136     LCALL delay_255hz
+01CE B287            137     CPL P0.7
+01D0 120130          138     LCALL delay_255hz
+01D3 0201FD          139     LJMP CHECKSWITCH
+                     140     
+01D6                 141     PLAY_RE:
+01D6 B287            142     CPL P0.7
+01D8 12013B          143     LCALL delay_290hz
+01DB B287            144     CPL P0.7
+01DD 12013B          145     LCALL delay_290hz
+01E0 0201FD          146     LJMP CHECKSWITCH
+                     147     
+01E3                 148     PLAY_GA:
+01E3 B287            149     CPL P0.7
+01E5 120148          150     LCALL delay_325hz
+01E8 B287            151     CPL P0.7
+01EA 120148          152     LCALL delay_325hz
+01ED 0201FD          153     LJMP CHECKSWITCH
+                     154     
+01F0                 155     PLAY_MA:
+01F0 B287            156     CPL P0.7
+01F2 120155          157     LCALL delay_345hz
+01F5 B287            158     CPL P0.7
+01F7 120155          159     LCALL delay_345hz
+01FA 0201FD          160     LJMP CHECKSWITCH
+                     161     
+01FD                 162     CHECKSWITCH:
+01FD 22              163     RET
+                     164     END
+A51 MACRO ASSEMBLER  LAB5                                                                 02/07/2023 15:33:53 PAGE     4
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+CHECKSWITCH. . . .  C ADDR   01FDH   A   
+CHECK_INP. . . . .  C ADDR   0196H   A   
+DELAY_250US. . . .  C ADDR   0188H   A   
+DELAY_250US1 . . .  C ADDR   0176H   A   
+DELAY_255HZ. . . .  C ADDR   0130H   A   
+DELAY_290HZ. . . .  C ADDR   013BH   A   
+DELAY_325HZ. . . .  C ADDR   0148H   A   
+DELAY_345HZ. . . .  C ADDR   0155H   A   
+DELAY_500US. . . .  C ADDR   0160H   A   
+DELAY_500US1 . . .  C ADDR   016BH   A   
+DELAY_50US . . . .  C ADDR   017FH   A   
+H1 . . . . . . . .  C ADDR   018CH   A   
+H2 . . . . . . . .  C ADDR   0134H   A   
+H3 . . . . . . . .  C ADDR   013FH   A   
+H4 . . . . . . . .  C ADDR   014CH   A   
+H5 . . . . . . . .  C ADDR   0159H   A   
+H6 . . . . . . . .  C ADDR   0164H   A   
+H7 . . . . . . . .  C ADDR   0183H   A   
+H8 . . . . . . . .  C ADDR   016FH   A   
+H9 . . . . . . . .  C ADDR   017AH   A   
+LOOP . . . . . . .  C ADDR   01A2H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+MR1. . . . . . . .  C ADDR   01AAH   A   
+P0 . . . . . . . .  D ADDR   0080H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+PLAY_GA. . . . . .  C ADDR   01E3H   A   
+PLAY_MA. . . . . .  C ADDR   01F0H   A   
+PLAY_RE. . . . . .  C ADDR   01D6H   A   
+PLAY_SA. . . . . .  C ADDR   01C9H   A   
+SOUND. . . . . . .  C ADDR   01ADH   A   
+TAKE_INP . . . . .  C ADDR   0191H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

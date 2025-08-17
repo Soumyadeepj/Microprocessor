@@ -1,0 +1,104 @@
+A51 MACRO ASSEMBLER  LAB3_Q1                                                              01/24/2023 16:06:02 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\Lab3_Q1.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE Lab3_Q1.asm SET(SMALL) DEBUG PRINT(.\Listings\Lab3_Q1.lst) OBJECT(.\Obj
+                      ects\Lab3_Q1.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+0100                   4     MAIN:
+0100 3130              5     CALL QUANT
+0102 80FE              6     HERE: SJMP HERE
+0130                   7     ORG 130H
+                       8     
+0130                   9     QUANT:
+0130 7870             10     MOV R0,#70H
+0132 7960             11     MOV R1,#60H 
+                      12     
+0134                  13     loop1:
+0134 E7               14     MOV A,@R1
+0135 B40004           15     CJNE A,#00H,loop2  
+0138 7605             16     MOV @R0,#05H  
+013A 802D             17     JMP END0
+                      18     
+013C C3               19     loop2: CLR C
+013D B40A04           20     CJNE A,#0AH, subloop2  
+0140 760F             21     MOV @R0,#0FH  
+0142 8025             22     JMP END0
+                      23     
+0144                  24     subloop2:
+0144 5004             25     JNC next
+0146 7605             26     MOV @R0,#05H
+0148 801F             27     JMP END0
+                      28     
+014A C3               29     next:CLR C
+014B B41404           30     CJNE A,#14H ,subloop3  
+014E 7619             31     MOV @R0,#19H  
+0150 8017             32     JMP END0
+                      33     
+0152                  34     subloop3:
+0152 5004             35     JNC next1
+0154 760F             36     MOV @R0,#0FH
+0156 8011             37     JMP END0
+                      38     
+0158 B41E04           39     next1:CJNE A,#1EH,subloop4  
+015B 7623             40     MOV @R0,#23H  
+015D 800A             41     JMP END0
+                      42     
+015F                  43     subloop4:
+015F 5004             44     JNC next2
+0161 7619             45     MOV @R0,#19H
+0163 8004             46     JMP END0
+                      47     
+0165                  48     next2:
+0165 7623             49     MOV @R0,#23H
+0167 8000             50     JMP END0
+                      51     
+0169                  52     END0:
+                      53     
+0169 B87700           54     CJNE R0,#77H,CLIMAX
+016C                  55     CLIMAX:
+016C 09               56     INC R1
+016D 08               57     INC R0
+A51 MACRO ASSEMBLER  LAB3_Q1                                                              01/24/2023 16:06:02 PAGE     2
+
+016E 40C4             58     JC loop1
+                      59     
+0170 22               60     RET
+                      61     END
+                             
+                             
+                             
+                             
+A51 MACRO ASSEMBLER  LAB3_Q1                                                              01/24/2023 16:06:02 PAGE     3
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+CLIMAX . . . . . .  C ADDR   016CH   A   
+END0 . . . . . . .  C ADDR   0169H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+LOOP1. . . . . . .  C ADDR   0134H   A   
+LOOP2. . . . . . .  C ADDR   013CH   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+NEXT . . . . . . .  C ADDR   014AH   A   
+NEXT1. . . . . . .  C ADDR   0158H   A   
+NEXT2. . . . . . .  C ADDR   0165H   A   
+QUANT. . . . . . .  C ADDR   0130H   A   
+SUBLOOP2 . . . . .  C ADDR   0144H   A   
+SUBLOOP3 . . . . .  C ADDR   0152H   A   
+SUBLOOP4 . . . . .  C ADDR   015FH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

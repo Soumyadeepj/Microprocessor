@@ -1,0 +1,65 @@
+A51 MACRO ASSEMBLER  LAB1                                                                 01/17/2023 00:02:55 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\Lab1.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE Lab1.asm SET(SMALL) DEBUG PRINT(.\Listings\Lab1.lst) OBJECT(.\Objects\L
+                      ab1.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP Main
+0100                   3     ORG 100H
+0100                   4     MAIN:
+0100 7961              5     MOV R1,#61H
+0102 3130              6     CALL MODADD
+0104 313B              7     CALL MODSUB
+0106 80FE              8     HERE: SJMP HERE
+0130                   9     ORG 130H
+                      10     
+0130                  11     MODADD:
+0130 E570             12     MOV A,70H
+0132 2571             13     ADD A,71H
+0134 89F0             14     MOV B,R1
+0136 84               15     DIV AB
+0137 85F072           16     MOV 72H,B
+013A 22               17     RET
+                      18     
+013B                  19     MODSUB:
+013B E570             20     MOV A,70H
+013D 9571             21     SUBB A,71H
+                      22     
+013F 4000             23     JC check
+0141 29               24     check: ADD A,R1
+0142 40FD             25     JC check
+                      26     
+0144 89F0             27     MOV B,R1
+0146 84               28     DIV AB
+0147 85F073           29     MOV 73H,B
+014A 22               30     RET
+                      31     END
+                             
+                             
+                             
+                                     
+A51 MACRO ASSEMBLER  LAB1                                                                 01/17/2023 00:02:55 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+CHECK. . . . . . .  C ADDR   0141H   A   
+HERE . . . . . . .  C ADDR   0106H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+MODADD . . . . . .  C ADDR   0130H   A   
+MODSUB . . . . . .  C ADDR   013BH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

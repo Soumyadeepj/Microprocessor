@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\Q.1(2).obj" 
+TO ".\Objects\Q.1(2)" 
+PRINT(".\Listings\Q.m51") RAMSIZE(256) 
